@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use ACL, please cite it as below."
+title: "ACL: Agentic Common Language"
+abstract: "A writing standard for plain, exact English between people and AI agents, with an optional checker in Rust and Python."
+authors:
+  - family-names: Ross
+    given-names: Bradley
+version: "1.8"
+date-released: "2026-12-17"
+license: CC-BY-4.0
+repository-code: "https://github.com/bar181/acl"
+keywords:
+  - AI agents
+  - multi-agent systems
+  - agent handoff
+  - prompt engineering
+  - controlled natural language
+  - simplified technical English
+  - LLM

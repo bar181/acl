@@ -1,0 +1,9 @@
+REPORTED (Maya):
+- The pressure stayed > 100 kPa during the whole run.
+- The temperature was 5 °C at the start.
+- 4.0 × 10⁻³ mol/L of inhibitor was enough to lower the rate by 40.
+- The run took about 180 s.
+- The command was `pump --id P-101`.
+
+OBSERVATION: The seal is worn.
+MUST (Maya): Restart pump P-101 after the seal is inspected.

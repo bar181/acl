@@ -1,0 +1,6 @@
+hey, quick update on the pump test (posted by Maya)
+
+pressure stayed < 100 kPa the whole run, temp was −5 °C at the start and 4.0 × 10⁻⁵ mol/L
+of inhibitor was enough to cut the rate by 40%. took about 180 ms. sam thinks the seal is
+worn but hasnt checked. dont restart pump P-101 until the seal is inspected!!
+command we used: `pump --id P-101 --limit 100`
