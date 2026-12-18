@@ -1,6 +1,7 @@
 //! Optional ACL text check, version 1.8. Standard library only. Same results as acl_check.py.
 //! Build: rustc -O acl_check.rs      Use: ./acl_check SOURCE OUTPUT
-//! Exit:  0 no errors, 1 errors, 2 wrong use. Meaning is never assessed.
+//! Exit:  0 PASS (no finding), 1 HOLD (any finding, a warning too), 2 wrong use.
+//! It fails closed: when in doubt, it does not pass. Meaning is never assessed.
 //! Copyright (c) 2026 Bradley Ross. MIT License.
 use std::{collections::HashSet, env, fs, process::exit};
 
@@ -599,6 +600,8 @@ fn main() {
     };
     let found = compare(&texts[0], &texts[1]);
     found.iter().for_each(|f| println!("{f}"));
+    let verdict = if found.is_empty() { "PASS" } else { "HOLD" };
+    println!("verdict {verdict}");
     println!("meaning UNASSESSED");
-    exit(found.iter().any(|f| f.starts_with("error")) as i32);
+    exit(!found.is_empty() as i32);
 }

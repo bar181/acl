@@ -5,8 +5,10 @@
 **Guide**
 - The quick start names the five parts of a value (sign, comparison, number, unit and the thing that it measures) and says not to convert units.
 - Section 5 adds an optional paragraph: when a tool gives you a value table, cite values by tag instead of typing them.
+- Accuracy comes before format: when in doubt, keep the source words (quick start and new rule 11).
 
-The checker is unchanged.
+**Checker**
+- Fails closed: `verdict PASS` and exit code 0 only with no finding. Any finding, a warning too, is `verdict HOLD` and exit code 1. Before, a warning gave exit code 0.
 
 ## 1.8 (17 December 2026)
 

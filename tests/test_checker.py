@@ -3,6 +3,7 @@ import importlib.util
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -55,6 +56,16 @@ class Python(unittest.TestCase):
         self.assertEqual(acl.compare(source, good), [])
         self.assertEqual(sum(f.startswith("error") for f in acl.compare(source, drifted)), 6)
 
+    def test_fails_closed(self):
+        # When in doubt, do not pass: a warning alone is HOLD and exit code 1.
+        for source, output, expected in CASES:
+            with tempfile.TemporaryDirectory() as folder:
+                folder = Path(folder)
+                (folder / "a").write_text(source, encoding="utf-8")
+                (folder / "b").write_text(output, encoding="utf-8")
+                run = subprocess.run([sys.executable, str(ROOT / "checker" / "acl_check.py"), str(folder / "a"), str(folder / "b")], capture_output=True, text=True)
+                self.assertEqual((run.stdout.splitlines()[-2], run.returncode), ("verdict HOLD", 1) if expected else ("verdict PASS", 0), source)
+
     def test_guide_holds_the_same_code(self):
         guide = (ROOT / "docs" / "ACL-GUIDE.md").read_text(encoding="utf-8")
         blocks = dict(re.findall(r"```(python|rust)\n(.*?)\n```", guide, re.S))
@@ -75,11 +86,12 @@ class Rust(unittest.TestCase):
             folder = Path(folder)
             binary = folder / "acl_check"
             subprocess.run(["rustc", "-O", "--edition", "2021", str(ROOT / "checker" / "acl_check.rs"), "-o", str(binary)], check=True)
-            for source, output, _ in CASES:
+            for source, output, expected in CASES:
                 (folder / "a").write_text(source, encoding="utf-8")
                 (folder / "b").write_text(output, encoding="utf-8")
                 run = subprocess.run([str(binary), str(folder / "a"), str(folder / "b")], capture_output=True, text=True)
-                self.assertEqual(run.stdout.splitlines()[:-1], acl.compare(source, output), source)
+                self.assertEqual(run.stdout.splitlines()[:-2], acl.compare(source, output), source)
+                self.assertEqual((run.stdout.splitlines()[-2], run.returncode), ("verdict HOLD", 1) if expected else ("verdict PASS", 0), source)
 
 
 if __name__ == "__main__":

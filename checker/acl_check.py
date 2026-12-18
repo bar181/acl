@@ -1,7 +1,8 @@
 """Optional ACL text check, version 1.8. Standard library only. Same results as acl_check.rs.
 
 Use:  python3 acl_check.py SOURCE OUTPUT
-Exit: 0 no errors, 1 errors, 2 wrong use. Meaning is never assessed.
+Exit: 0 PASS (no finding), 1 HOLD (any finding, a warning too), 2 wrong use.
+It fails closed: when in doubt, it does not pass. Meaning is never assessed.
 Copyright (c) 2026 Bradley Ross. MIT License.
 """
 import sys
@@ -311,5 +312,5 @@ if __name__ == "__main__":
         print("use: acl_check.py SOURCE OUTPUT (two readable UTF-8 files)", file=sys.stderr)
         sys.exit(2)
     findings = compare(source, output)
-    print(*findings, "meaning UNASSESSED", sep="\n")
-    sys.exit(any(f.startswith("error") for f in findings))
+    print(*findings, "verdict " + ("HOLD" if findings else "PASS"), "meaning UNASSESSED", sep="\n")
+    sys.exit(1 if findings else 0)
