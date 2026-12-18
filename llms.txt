@@ -4,7 +4,7 @@
 
 ## Docs
 
-- [Full guide, version 1.8](docs/ACL-GUIDE.md): writing rules, labels, worked examples, agent handoffs, an optional record format, the checker and its limits
+- [Full guide, version 1.8.1](docs/ACL-GUIDE.md): writing rules, labels, worked examples, agent handoffs, an optional record format, the checker and its limits
 - [Instructions for AI agents](AGENTS.md): the short rules to follow when writing ACL or changing this repository
 - [README](README.md): overview, quick start, examples and FAQ
 

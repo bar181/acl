@@ -5,7 +5,7 @@ abstract: "A writing standard for plain, exact English between people and AI age
 authors:
   - family-names: Ross
     given-names: Bradley
-version: "1.8"
+version: "1.8.1"
 date-released: "2026-12-17"
 license: CC-BY-4.0
 repository-code: "https://github.com/bar181/acl"

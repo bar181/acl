@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.1 (17 December 2026)
+
+**Guide**
+- The quick start names the five parts of a value (sign, comparison, number, unit and the thing that it measures) and says not to convert units.
+- Section 5 adds an optional paragraph: when a tool gives you a value table, cite values by tag instead of typing them.
+
+The checker is unchanged.
+
 ## 1.8 (17 December 2026)
 
 **Guide**
